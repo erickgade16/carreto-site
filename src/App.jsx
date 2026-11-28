@@ -1,0 +1,332 @@
+import { useEffect, useState } from "react";
+import { config, whatsappLink } from "./config.js";
+import { servicos, passos, diferenciais, faq, areas, pagamentos, dicas } from "./data.js";
+import { Icon, WhatsappIcon, LogoMark } from "./Icons.jsx";
+import Orcamento from "./Orcamento.jsx";
+
+function WhatsButton({ children = "Pedir orçamento no WhatsApp", mensagem, variant = "primary", large }) {
+  return (
+    <a
+      className={`btn btn-${variant}${large ? " btn-lg" : ""}`}
+      href={whatsappLink(mensagem)}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <WhatsappIcon />
+      {children}
+    </a>
+  );
+}
+
+function Header() {
+  const [open, setOpen] = useState(false);
+  const links = [
+    ["#servicos", "Serviços"],
+    ["#como-funciona", "Como funciona"],
+    ["#dicas", "Dicas"],
+    ["#faq", "Dúvidas"],
+    ["#areas", "Áreas atendidas"],
+  ];
+  return (
+    <header className="header">
+      <div className="container header-row">
+        <a href="#topo" className="logo">
+          <LogoMark size={38} />
+          {config.nome}
+        </a>
+        <nav className={`nav${open ? " open" : ""}`}>
+          {links.map(([href, label]) => (
+            <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>
+          ))}
+          <WhatsButton variant="primary">Orçamento</WhatsButton>
+        </nav>
+        <button
+          className="menu-btn"
+          aria-label={open ? "Fechar menu" : "Abrir menu"}
+          onClick={() => setOpen(!open)}
+        >
+          <Icon name={open ? "close" : "menu"} size={26} />
+        </button>
+      </div>
+    </header>
+  );
+}
+
+function Hero() {
+  return (
+    <section className="hero" id="topo">
+      <div className="container hero-grid">
+        <div>
+          <span className="pill">Atendemos toda a Grande São Paulo</span>
+          <h1>
+            Carretos, fretes e mudanças <span className="grad">sem dor de cabeça</span>
+          </h1>
+          <p className="lead">
+            Chame no WhatsApp, conte o que precisa transportar e receba seu orçamento em minutos.
+            Equipe cuidadosa, preço justo e horário respeitado.
+          </p>
+          <div className="hero-cta">
+            <WhatsButton large />
+            <a className="btn btn-ghost btn-lg" href="#orcamento">Preencher orçamento</a>
+            <span className="hero-note"><Icon name="clock" size={16} /> {config.horario}</span>
+          </div>
+          <ul className="checks">
+            {["Orçamento sem compromisso", "Ajudantes disponíveis", "Fretes urgentes"].map((t) => (
+              <li key={t}><Icon name="check" size={18} /> {t}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Servicos() {
+  return (
+    <section className="section" id="servicos">
+      <div className="container">
+        <h2>Nossos serviços</h2>
+        <p className="sub">Do pequeno carreto à mudança completa, temos a solução para o seu transporte.</p>
+        <div className="grid grid-3">
+          {servicos.map((s) => (
+            <article className="card" key={s.titulo}>
+              <div className="icon-box"><Icon name={s.icone} /></div>
+              <h3>{s.titulo}</h3>
+              <p>{s.texto}</p>
+              <a
+                className="link"
+                href={whatsappLink(`Olá! Quero orçamento de: ${s.titulo}.`)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Pedir orçamento →
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ComoFunciona() {
+  return (
+    <section className="section dark" id="como-funciona">
+      <div className="container">
+        <h2>Como funciona</h2>
+        <p className="sub">Três passos simples, tudo pelo WhatsApp.</p>
+        <div className="grid grid-3">
+          {passos.map((s) => (
+            <div className="step" key={s.n}>
+              <span className="step-n">{s.n}</span>
+              <h3>{s.titulo}</h3>
+              <p>{s.texto}</p>
+            </div>
+          ))}
+        </div>
+        <div className="center"><WhatsButton large /></div>
+      </div>
+    </section>
+  );
+}
+
+function Diferenciais() {
+  return (
+    <section className="section">
+      <div className="container">
+        <h2>Por que escolher a {config.nome}?</h2>
+        <div className="grid grid-4">
+          {diferenciais.map((d) => (
+            <div className="feature" key={d.titulo}>
+              <span className="tick"><Icon name="check" size={18} /></span>
+              <h3>{d.titulo}</h3>
+              <p>{d.texto}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Dicas() {
+  const [ativa, setAtiva] = useState(dicas[0].id);
+  const grupo = dicas.find((g) => g.id === ativa);
+  return (
+    <section className="section soft" id="dicas">
+      <div className="container">
+        <h2>Dicas para sua mudança ou frete</h2>
+        <p className="sub">Pequenos cuidados que deixam tudo mais rápido, seguro e sem dor de cabeça.</p>
+        <div className="tabs" role="tablist">
+          {dicas.map((g) => (
+            <button
+              key={g.id}
+              role="tab"
+              aria-selected={ativa === g.id}
+              className={`tab${ativa === g.id ? " active" : ""}`}
+              onClick={() => setAtiva(g.id)}
+            >
+              {g.nome}
+            </button>
+          ))}
+        </div>
+        <div className="grid grid-2 tips" role="tabpanel" key={grupo.id}>
+          {grupo.itens.map((t, i) => (
+            <article className="tip" key={t.titulo}>
+              <span className="tip-n"><Icon name="bulb" size={20} /></span>
+              <div>
+                <h3>{i + 1}. {t.titulo}</h3>
+                <p>{t.texto}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+        <div className="center tips-cta">
+          <WhatsButton mensagem="Olá! Tenho uma dúvida sobre minha mudança/frete.">Tirar dúvidas no WhatsApp</WhatsButton>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  const [aberto, setAberto] = useState(0);
+  return (
+    <section className="section" id="faq">
+      <div className="container narrow">
+        <h2>Perguntas frequentes</h2>
+        <div className="faq">
+          {faq.map((f, i) => (
+            <div className={`faq-item${aberto === i ? " open" : ""}`} key={f.p}>
+              <button
+                className="faq-q"
+                aria-expanded={aberto === i}
+                onClick={() => setAberto(aberto === i ? -1 : i)}
+              >
+                {f.p}
+                <Icon name="plus" size={20} />
+              </button>
+              <div className="faq-a"><p>{f.r}</p></div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Pagamentos() {
+  return (
+    <section className="section" id="pagamento">
+      <div className="container narrow center">
+        <h2>Formas de pagamento</h2>
+        <p className="sub">Para facilitar o seu atendimento, aceitamos as formas de pagamento abaixo.</p>
+        <ul className="pay-grid">
+          {pagamentos.map((p) => (
+            <li className="pay" key={p.nome}>
+              <span className="pay-icon"><Icon name={p.icone} size={26} /></span>
+              {p.nome}
+            </li>
+          ))}
+        </ul>
+        <WhatsButton large>Orçamento rápido</WhatsButton>
+      </div>
+    </section>
+  );
+}
+
+function Areas() {
+  return (
+    <section className="section soft" id="areas">
+      <div className="container narrow center">
+        <h2>Áreas atendidas</h2>
+        <p className="sub">Atendemos a capital, a Grande SP e cidades próximas. Não achou a sua? Pergunte no WhatsApp.</p>
+        <ul className="chips">
+          {areas.map((a) => (
+            <li key={a}><Icon name="pin" size={14} /> {a}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+function CtaFinal() {
+  return (
+    <section className="cta-final">
+      <div className="container center">
+        <h2>Precisa de um carreto hoje?</h2>
+        <p>Fale com a gente agora e receba seu orçamento em minutos.</p>
+        <WhatsButton large variant="light" />
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="footer">
+      <div className="container footer-grid">
+        <div>
+          <div className="logo light">
+            <LogoMark size={38} />
+            {config.nome}
+          </div>
+          <p>{config.slogan}.</p>
+        </div>
+        <div>
+          <h4>Contato</h4>
+          <p><WhatsappIcon size={16} /> {config.telefoneExibicao}</p>
+          <p><Icon name="mail" size={16} /> {config.email}</p>
+          <p><Icon name="clock" size={16} /> {config.horario}</p>
+        </div>
+        <div>
+          <h4>Navegue</h4>
+          <p><a href="#servicos">Serviços</a></p>
+          <p><a href="#faq">Dúvidas</a></p>
+          <p><a href="#areas">Áreas atendidas</a></p>
+        </div>
+      </div>
+      <div className="container copy">© {new Date().getFullYear()} {config.nome}. Todos os direitos reservados.</div>
+    </footer>
+  );
+}
+
+function FloatingWhats() {
+  return (
+    <a
+      className="float-whats"
+      href={whatsappLink()}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Falar no WhatsApp"
+    >
+      <WhatsappIcon size={36} />
+    </a>
+  );
+}
+
+export default function App() {
+  useEffect(() => {
+    document.title = `${config.nome} | Carretos, Fretes e Mudanças`;
+  }, []);
+  return (
+    <>
+      <Header />
+      <main>
+        <Hero />
+        <Servicos />
+        <ComoFunciona />
+        <Orcamento />
+        <Diferenciais />
+        <Dicas />
+        <Faq />
+        <Pagamentos />
+        <Areas />
+        <CtaFinal />
+      </main>
+      <Footer />
+      <FloatingWhats />
+    </>
+  );
+}
