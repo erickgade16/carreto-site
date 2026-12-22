@@ -12,7 +12,7 @@ export const servicos = [
   {
     icone: "box",
     titulo: "Mudanças residenciais",
-    texto: "Da kitnet à casa grande, com ajudantes, embalagem e organização no destino.",
+    texto: "Da kitnet à casa grande, com opção de ajudantes, embalagem e organização no destino.",
   },
   {
     icone: "store",
@@ -27,7 +27,7 @@ export const servicos = [
   {
     icone: "bolt",
     titulo: "Fretes urgentes",
-    texto: "Precisa para hoje? Consulte a disponibilidade e saia na hora.",
+    texto: "Precisa para hoje? Chame no WhatsApp e consulte a disponibilidade do dia.",
   },
 ];
 
@@ -38,19 +38,19 @@ export const passos = [
 ];
 
 export const diferenciais = [
-  { titulo: "Resposta rápida", texto: "Atendimento direto no WhatsApp, sem formulário nem espera." },
+  { titulo: "Resposta rápida", texto: "Atendimento direto no WhatsApp, sem cadastro nem enrolação." },
   { titulo: "Equipe cuidadosa", texto: "Proteção para móveis e atenção a cada item da sua carga." },
   { titulo: "Preço justo", texto: "Orçamento transparente, você sabe quanto vai pagar antes de fechar." },
   { titulo: "Pontualidade", texto: "Combinou o horário, a equipe chega. Simples assim." },
 ];
 
 export const faq = [
-  { p: "Como peço um orçamento?", r: "É só clicar em qualquer botão de WhatsApp do site, contar o que precisa transportar e os endereços de origem e destino. Respondemos com o valor." },
+  { p: "Como peço um orçamento?", r: "Você pode clicar em qualquer botão de WhatsApp do site e contar o que precisa transportar, com os endereços de origem e destino. Se preferir, preencha o orçamento aqui no site e o WhatsApp abre com a mensagem pronta. Respondemos com o valor." },
   { p: "Quanto custa um carreto?", r: "Depende da distância, do volume e se precisa de ajudantes. Por isso passamos o valor depois de entender o seu caso, sem compromisso." },
   { p: "Vocês levam ajudante?", r: "Sim. Podemos incluir ajudantes para carregar e descarregar. Informe na conversa quantos você precisa." },
   { p: "Fazem frete urgente?", r: "Fazemos, conforme a disponibilidade do dia. Chame no WhatsApp e avise que é urgente." },
   { p: "Atendem empresas?", r: "Sim, atendemos comércios e empresas, com mudanças comerciais e entregas pontuais ou recorrentes." },
-  { p: "Quais formas de pagamento?", r: "Pix, cartão e dinheiro. Combinamos os detalhes na hora de fechar o serviço." },
+  { p: "Quais formas de pagamento?", r: "Dinheiro, Pix, cartão de crédito e cartão de débito. Combinamos os detalhes na hora de fechar o serviço." },
 ];
 
 export const areas = [
@@ -66,7 +66,6 @@ export const pagamentos = [
   { icone: "pix", nome: "Pix" },
   { icone: "card", nome: "Cartão de crédito" },
   { icone: "card", nome: "Cartão de débito" },
-  { icone: "barcode", nome: "Boleto" },
 ];
 
 export const dicas = [

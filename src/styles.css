@@ -52,11 +52,10 @@ svg { flex-shrink: 0; }
 }
 .header-row { display: flex; align-items: center; justify-content: space-between; height: 68px; }
 .logo { white-space: nowrap; display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.2rem; color: var(--navy); }
-.logo.light { color: #fff; }
-.logo-mark {
-  display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px;
-  background: linear-gradient(135deg, var(--orange), var(--orange-2)); color: #fff;
-}
+.logo-mark { width: auto; }
+.logo-nome { line-height: 1.1; }
+.logo-nome small { display: block; margin-top: 3px; font-size: 0.72rem; font-weight: 700; color: var(--muted); }
+.logo-completa { display: block; width: min(250px, 100%); height: auto; margin-bottom: 16px; color: #fff; }
 .nav a { white-space: nowrap; }
 .nav { display: flex; align-items: center; gap: 26px; font-weight: 600; font-size: 0.95rem; }
 .nav a:not(.btn):hover { color: var(--orange); }
@@ -85,6 +84,18 @@ h1 { font-size: clamp(2.1rem, 5vw, 3.5rem); line-height: 1.1; letter-spacing: -0
 .checks li { display: inline-flex; align-items: center; gap: 6px; }
 .checks svg { color: var(--green); }
 
+/* Topo com foto (só quando existe src/fotos/topo) */
+.hero-foto {
+  width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.18); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+.hero-grid.com-foto { gap: 40px; }
+@media (min-width: 901px) {
+  .hero-grid.com-foto { grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center; text-align: left; }
+  .com-foto h1 { font-size: clamp(2.1rem, 4vw, 3.1rem); }
+  .com-foto .lead { margin-inline: 0; }
+  .com-foto .hero-cta, .com-foto .checks { justify-content: flex-start; }
+}
 
 /* Seções */
 .section { padding: 88px 0; }
@@ -104,6 +115,12 @@ h2 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); letter-spacing: -0.01em; text-alig
   box-shadow: var(--shadow); transition: transform 0.2s, box-shadow 0.2s;
 }
 .card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(11, 27, 51, 0.12); }
+.card { overflow: hidden; }
+.card-foto {
+  display: block; width: calc(100% + 56px); max-width: none; margin: -28px -28px 0;
+  aspect-ratio: 4 / 3; object-fit: cover;
+}
+.card-foto + .icon-box { position: relative; margin-top: -27px; background: #fff3e9; box-shadow: 0 0 0 4px #fff; }
 .card h3 { margin: 16px 0 8px; font-size: 1.15rem; }
 .card p { color: var(--muted); font-size: 0.96rem; }
 .icon-box {
@@ -219,7 +236,6 @@ h2 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); letter-spacing: -0.01em; text-alig
 .footer h4 { color: #fff; margin-bottom: 12px; }
 .footer p { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 0.94rem; }
 .footer a:hover { color: var(--orange-2); }
-.footer .logo { margin-bottom: 12px; }
 .copy { margin-top: 40px; padding: 22px 0; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 0.85rem; text-align: center; }
 
 /* WhatsApp flutuante */
@@ -249,6 +265,7 @@ h2 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); letter-spacing: -0.01em; text-alig
   .footer-grid { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 720px) {
+  .logo-mark { height: 34px; }
   .hero { padding: 56px 0 64px; }
   .section { padding: 64px 0; }
   .grid-3, .grid-4, .grid-2 { grid-template-columns: 1fr; }

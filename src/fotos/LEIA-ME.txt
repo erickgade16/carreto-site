@@ -1,0 +1,15 @@
+FOTOS DO SITE
+Coloque aqui só fotos reais do seu caminhão e dos seus serviços.
+O nome do arquivo diz onde a foto aparece (jpg, png ou webp, em minúsculas):
+
+  topo     caminhão inteiro, no topo do site
+  sofa     Carreto de móveis
+  truck    Fretes com caminhão
+  box      Mudanças residenciais
+  store    Mudanças comerciais
+  fridge   Eletrodomésticos
+  bolt     Fretes urgentes
+
+Exemplo: topo.jpg
+Sem foto, o site continua normal, sem espaço vazio.
+A descrição de cada foto (para quem não enxerga e para o Google) fica em src/fotos.js.

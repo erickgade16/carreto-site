@@ -1,8 +1,22 @@
 import { useEffect, useState } from "react";
 import { config, whatsappLink } from "./config.js";
 import { servicos, passos, diferenciais, faq, areas, pagamentos, dicas } from "./data.js";
-import { Icon, WhatsappIcon, LogoMark } from "./Icons.jsx";
+import { Icon, WhatsappIcon } from "./Icons.jsx";
+import { LogoMark, LogoCompleta } from "./Logo.jsx";
 import Orcamento from "./Orcamento.jsx";
+import fotos from "./fotos.js";
+
+function Foto({ foto, className, ...props }) {
+  return (
+    <img
+      className={className}
+      src={foto.src}
+      alt={foto.alt}
+      style={foto.foco ? { objectPosition: foto.foco } : undefined}
+      {...props}
+    />
+  );
+}
 
 function WhatsButton({ children = "Pedir orçamento no WhatsApp", mensagem, variant = "primary", large }) {
   return (
@@ -31,8 +45,11 @@ function Header() {
     <header className="header">
       <div className="container header-row">
         <a href="#topo" className="logo">
-          <LogoMark size={38} />
-          {config.nome}
+          <LogoMark />
+          <span className="logo-nome">
+            {config.nome}
+            <small>{config.complemento}</small>
+          </span>
         </a>
         <nav className={`nav${open ? " open" : ""}`}>
           {links.map(([href, label]) => (
@@ -55,7 +72,7 @@ function Header() {
 function Hero() {
   return (
     <section className="hero" id="topo">
-      <div className="container hero-grid">
+      <div className={`container hero-grid${fotos.topo ? " com-foto" : ""}`}>
         <div>
           <span className="pill">Atendemos toda a Grande São Paulo</span>
           <h1>
@@ -76,6 +93,7 @@ function Hero() {
             ))}
           </ul>
         </div>
+        {fotos.topo && <Foto foto={fotos.topo} className="hero-foto" fetchpriority="high" />}
       </div>
     </section>
   );
@@ -90,6 +108,7 @@ function Servicos() {
         <div className="grid grid-3">
           {servicos.map((s) => (
             <article className="card" key={s.titulo}>
+              {fotos[s.icone] && <Foto foto={fotos[s.icone]} className="card-foto" loading="lazy" />}
               <div className="icon-box"><Icon name={s.icone} /></div>
               <h3>{s.titulo}</h3>
               <p>{s.texto}</p>
@@ -268,16 +287,13 @@ function Footer() {
     <footer className="footer">
       <div className="container footer-grid">
         <div>
-          <div className="logo light">
-            <LogoMark size={38} />
-            {config.nome}
-          </div>
+          <LogoCompleta titulo={`${config.nome}, ${config.complemento}`} />
           <p>{config.slogan}.</p>
         </div>
         <div>
           <h4>Contato</h4>
           <p><WhatsappIcon size={16} /> {config.telefoneExibicao}</p>
-          <p><Icon name="mail" size={16} /> {config.email}</p>
+          {config.email && <p><Icon name="mail" size={16} /> {config.email}</p>}
           <p><Icon name="clock" size={16} /> {config.horario}</p>
         </div>
         <div>
