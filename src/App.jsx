@@ -79,7 +79,7 @@ function Hero() {
         <div>
           <span className="pill">Atendemos toda a Grande São Paulo</span>
           <h1>
-            Carretos, fretes e mudanças <span className="grad">sem dor de cabeça</span>
+            Carretos, fretes e mudanças <span>em São Paulo,</span> <span className="grad">sem dor de cabeça</span>
           </h1>
           <p className="lead">
             Chame no WhatsApp, conte o que precisa transportar e receba seu orçamento em minutos.
@@ -177,7 +177,6 @@ function Diferenciais() {
 
 function Dicas() {
   const [ativa, setAtiva] = useState(dicas[0].id);
-  const grupo = dicas.find((g) => g.id === ativa);
   return (
     <section className="section soft" id="dicas">
       <div className="container">
@@ -196,17 +195,20 @@ function Dicas() {
             </button>
           ))}
         </div>
-        <div className="grid grid-2 tips" role="tabpanel" key={grupo.id}>
-          {grupo.itens.map((t, i) => (
-            <article className="tip" key={t.titulo}>
-              <span className="tip-n"><Icon name="bulb" size={20} /></span>
-              <div>
-                <h3>{i + 1}. {t.titulo}</h3>
-                <p>{t.texto}</p>
-              </div>
-            </article>
-          ))}
-        </div>
+        {/* Os três grupos ficam sempre no HTML, para o Google ler; os fechados só ficam escondidos. */}
+        {dicas.map((g) => (
+          <div className="grid grid-2 tips" role="tabpanel" key={g.id} hidden={ativa !== g.id}>
+            {g.itens.map((t, i) => (
+              <article className="tip" key={t.titulo}>
+                <span className="tip-n"><Icon name="bulb" size={20} /></span>
+                <div>
+                  <h3>{i + 1}. {t.titulo}</h3>
+                  <p>{t.texto}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        ))}
         <div className="center tips-cta">
           <WhatsButton mensagem="Olá! Tenho uma dúvida sobre minha mudança/frete.">Tirar dúvidas no WhatsApp</WhatsButton>
         </div>
@@ -299,8 +301,8 @@ export function Footer({ inicio = "" }) {
         </div>
         <div>
           <h4>Contato</h4>
-          <p><WhatsappIcon size={16} /> {config.telefoneExibicao}</p>
-          {config.email && <p><Icon name="mail" size={16} /> {config.email}</p>}
+          <p><WhatsappIcon size={16} /> <a href={`tel:+${config.whatsapp}`}>{config.telefoneExibicao}</a></p>
+          {config.email && <p><Icon name="mail" size={16} /> <a href={`mailto:${config.email}`}>{config.email}</a></p>}
           <p><Icon name="clock" size={16} /> {config.horario}</p>
         </div>
         <div>
@@ -332,7 +334,6 @@ export function FloatingWhats() {
 
 export default function App() {
   useEffect(() => {
-    document.title = `${config.nome} | Carretos, Fretes e Mudanças`;
     abrirNaSecao();
   }, []);
   return (

@@ -15,6 +15,7 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; scroll-padding-top: 76px; }
 body {
   font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -78,6 +79,8 @@ section[tabindex="-1"]:focus { outline: none; }
 }
 h1 { font-size: clamp(2.1rem, 5vw, 3.5rem); line-height: 1.1; letter-spacing: -0.02em; font-weight: 800; }
 .grad { background: linear-gradient(90deg, var(--orange), var(--orange-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero:not(.hero-servico) h1 { text-wrap: balance; }
+.hero:not(.hero-servico) h1 span { display: inline-block; } /* não quebra no meio de "São Paulo" nem de "sem dor de cabeça" */
 .lead { margin: 22px auto 30px; font-size: 1.15rem; color: #c7d3e6; max-width: 600px; }
 .hero-cta { display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap; }
 .hero-note { display: inline-flex; align-items: center; gap: 6px; color: #c7d3e6; font-size: 0.9rem; }
