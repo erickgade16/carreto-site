@@ -3,11 +3,20 @@ import { buscarCep, formatarCep, soDigitos } from "./cep.js";
 
 const ACESSOS = ["Térreo / sem escada", "Elevador", "Escada"];
 
-export const enderecoVazio = { cep: "", cepInvalido: false, endereco: "", numero: "", acesso: "" };
+export const enderecoVazio = {
+  cep: "",
+  cepInvalido: false,
+  endereco: "",
+  numero: "",
+  temComplemento: false,
+  complemento: "",
+  acesso: "",
+};
 
 export function textoEndereco(e) {
   const partes = [e.endereco.trim()];
   if (e.numero.trim()) partes.push(`número ${e.numero.trim()}`);
+  if (e.temComplemento && e.complemento.trim()) partes.push(`complemento: ${e.complemento.trim()}`);
   if (soDigitos(e.cep).length === 8 && !e.cepInvalido) partes.push(`CEP ${e.cep}`);
   return partes.join(", ") + (e.acesso ? ` (${e.acesso})` : "");
 }
@@ -26,7 +35,7 @@ export default function Endereco({ lugar, valor, mudar, dica }) {
   const busca = useRef(null);
   const preenchido = useRef(""); // último endereço que veio do CEP
   const campo = (nome) => (e) => {
-    const v = e.target.value;
+    const v = e.target.type === "checkbox" ? e.target.checked : e.target.value;
     mudar((a) => ({ ...a, [nome]: v }));
   };
 
@@ -87,9 +96,19 @@ export default function Endereco({ lugar, valor, mudar, dica }) {
         </label>
         <label>
           Número{situacao === "achou" ? " *" : ""}
-          <input required={situacao === "achou"} value={valor.numero} onChange={campo("numero")} placeholder="Ex.: 120, apto 32" />
+          <input required={situacao === "achou"} value={valor.numero} onChange={campo("numero")} placeholder="Ex.: 120" />
         </label>
       </div>
+      <label className="check">
+        <input type="checkbox" checked={valor.temComplemento} onChange={campo("temComplemento")} />
+        Tem complemento {lugar === "origem" ? "na origem" : "no destino"}
+      </label>
+      {valor.temComplemento && (
+        <label>
+          Complemento de {lugar} *
+          <input required value={valor.complemento} onChange={campo("complemento")} placeholder="Ex.: apto 32, bloco B" />
+        </label>
+      )}
     </>
   );
 }
