@@ -2,8 +2,8 @@ import { useState } from "react";
 import { whatsappLink } from "./config.js";
 import { servicos } from "./data.js";
 import { Icon, WhatsappIcon } from "./Icons.jsx";
+import Endereco, { enderecoVazio, textoEndereco } from "./Endereco.jsx";
 
-const ACESSOS = ["Térreo / sem escada", "Elevador", "Escada"];
 const AJUDANTES = ["Não preciso", "1 ajudante", "2 ajudantes", "3 ou mais", "Não sei"];
 const TIPOS = [...servicos.map((s) => s.titulo), "Outro"];
 
@@ -11,10 +11,8 @@ const inicial = {
   nome: "",
   servico: "",
   itens: "",
-  origem: "",
-  origemAcesso: "",
-  destino: "",
-  destinoAcesso: "",
+  origem: enderecoVazio,
+  destino: enderecoVazio,
   data: "",
   urgente: false,
   ajudantes: "",
@@ -40,8 +38,8 @@ export function montarMensagem(f) {
   add("Nome", f.nome);
   add("Serviço", f.servico);
   add("O que vai levar", f.itens);
-  add("Origem", f.origem + (f.origemAcesso ? ` (${f.origemAcesso})` : ""));
-  add("Destino", f.destino + (f.destinoAcesso ? ` (${f.destinoAcesso})` : ""));
+  add("Origem", textoEndereco(f.origem));
+  add("Destino", textoEndereco(f.destino));
   if (f.urgente) add("Quando", "URGENTE, para hoje");
   else if (f.data) add("Data desejada", formatarData(f.data));
   add("Ajudantes", f.ajudantes);
@@ -56,6 +54,11 @@ export default function Orcamento() {
   const set = (campo) => (e) => {
     const valor = e.target.type === "checkbox" ? e.target.checked : e.target.value;
     setF((atual) => ({ ...atual, [campo]: valor }));
+    setEnviado(false);
+  };
+
+  const setEndereco = (lugar) => (atualizar) => {
+    setF((atual) => ({ ...atual, [lugar]: atualizar(atual[lugar]) }));
     setEnviado(false);
   };
 
@@ -104,33 +107,8 @@ export default function Orcamento() {
             <textarea required rows={3} value={f.itens} onChange={set("itens")} placeholder="Ex.: 1 sofá de 3 lugares, 1 geladeira, 5 caixas" />
           </label>
 
-          <div className="row">
-            <label>
-              Endereço de origem *
-              <input required value={f.origem} onChange={set("origem")} placeholder="Bairro e cidade de onde sai" />
-            </label>
-            <label>
-              Acesso na origem
-              <select value={f.origemAcesso} onChange={set("origemAcesso")}>
-                <option value="">Selecione</option>
-                {ACESSOS.map((a) => <option key={a}>{a}</option>)}
-              </select>
-            </label>
-          </div>
-
-          <div className="row">
-            <label>
-              Endereço de destino *
-              <input required value={f.destino} onChange={set("destino")} placeholder="Bairro e cidade para onde vai" />
-            </label>
-            <label>
-              Acesso no destino
-              <select value={f.destinoAcesso} onChange={set("destinoAcesso")}>
-                <option value="">Selecione</option>
-                {ACESSOS.map((a) => <option key={a}>{a}</option>)}
-              </select>
-            </label>
-          </div>
+          <Endereco lugar="origem" valor={f.origem} mudar={setEndereco("origem")} dica="Rua, bairro e cidade de onde sai" />
+          <Endereco lugar="destino" valor={f.destino} mudar={setEndereco("destino")} dica="Rua, bairro e cidade para onde vai" />
 
           <div className="row">
             <label>

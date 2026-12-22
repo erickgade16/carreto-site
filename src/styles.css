@@ -175,6 +175,9 @@ h2 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); letter-spacing: -0.01em; text-alig
   box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 16px;
 }
 .orc-form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.orc-form .row-endereco { grid-template-columns: 2fr 1fr; }
+.cep-aviso { grid-column: 1 / -1; margin-top: -8px; font-size: 0.87rem; color: var(--muted); }
+.cep-aviso:empty { margin-top: -16px; }
 .orc-form label { display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 0.9rem; }
 .orc-form input, .orc-form select, .orc-form textarea {
   font: inherit; font-weight: 500; font-size: 0.97rem; color: var(--ink); width: 100%;
@@ -271,6 +274,7 @@ h2 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); letter-spacing: -0.01em; text-alig
   .grid-3, .grid-4, .grid-2 { grid-template-columns: 1fr; }
   .orc-form { padding: 22px 18px; }
   .orc-form .row { grid-template-columns: 1fr; }
+  .cep-aviso { grid-row: 2; }
   .footer-grid { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
