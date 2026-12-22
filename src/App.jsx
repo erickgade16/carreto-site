@@ -6,6 +6,7 @@ import { LogoMark, LogoCompleta } from "./Logo.jsx";
 import Orcamento from "./Orcamento.jsx";
 import fotos from "./fotos.js";
 import { linkPagina, paginaDoServico, paginas } from "./paginas.js";
+import { abrirNaSecao } from "./rolagem.js";
 
 export function Foto({ foto, className, ...props }) {
   return (
@@ -46,7 +47,7 @@ export function Header({ inicio = "" }) {
   return (
     <header className="header">
       <div className="container header-row">
-        <a href={inicio || "#topo"} className="logo">
+        <a href="/" className="logo">
           <LogoMark />
           <span className="logo-nome">
             {config.nome}
@@ -332,8 +333,7 @@ export function FloatingWhats() {
 export default function App() {
   useEffect(() => {
     document.title = `${config.nome} | Carretos, Fretes e Mudanças`;
-    // Quem chega de outra página por um link como /#faq vai direto à seção.
-    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+    abrirNaSecao();
   }, []);
   return (
     <>
