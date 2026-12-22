@@ -2,6 +2,7 @@ import { useState } from "react";
 import { whatsappLink } from "./config.js";
 import { servicos } from "./data.js";
 import { Icon, WhatsappIcon } from "./Icons.jsx";
+import Calendario from "./Calendario.jsx";
 import Endereco, { enderecoVazio, textoEndereco } from "./Endereco.jsx";
 
 const AJUDANTES = ["Não preciso", "1 ajudante", "2 ajudantes", "3 ou mais", "Não sei"];
@@ -18,12 +19,6 @@ const inicial = {
   ajudantes: "",
   obs: "",
 };
-
-function hojeLocal() {
-  const d = new Date();
-  const p = (n) => String(n).padStart(2, "0");
-  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
-}
 
 function formatarData(iso) {
   const [a, m, d] = iso.split("-");
@@ -54,6 +49,11 @@ export default function Orcamento() {
   const set = (campo) => (e) => {
     const valor = e.target.type === "checkbox" ? e.target.checked : e.target.value;
     setF((atual) => ({ ...atual, [campo]: valor }));
+    setEnviado(false);
+  };
+
+  const setData = (data) => {
+    setF((atual) => ({ ...atual, data }));
     setEnviado(false);
   };
 
@@ -111,10 +111,7 @@ export default function Orcamento() {
           <Endereco lugar="destino" valor={f.destino} mudar={setEndereco("destino")} dica="Rua, bairro e cidade para onde vai" />
 
           <div className="row">
-            <label>
-              Data desejada
-              <input type="date" min={hojeLocal()} value={f.data} onChange={set("data")} disabled={f.urgente} />
-            </label>
+            <Calendario rotulo="Data desejada" valor={f.data} mudar={setData} disabled={f.urgente} />
             <label>
               Precisa de ajudantes?
               <select value={f.ajudantes} onChange={set("ajudantes")}>
