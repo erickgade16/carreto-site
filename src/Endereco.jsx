@@ -100,8 +100,8 @@ export default function Endereco({ lugar, valor, mudar, dica }) {
         </label>
       </div>
       <label className="check">
-        <input type="checkbox" checked={valor.temComplemento} onChange={campo("temComplemento")} />
-        Tem complemento {lugar === "origem" ? "na origem" : "no destino"}
+        <input type="checkbox" checked={valor.temComplemento} onChange={campo("temComplemento")} aria-label={`Complemento de ${lugar}`} />
+        Complemento
       </label>
       {valor.temComplemento && (
         <label>
