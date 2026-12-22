@@ -5,8 +5,9 @@ import { Icon, WhatsappIcon } from "./Icons.jsx";
 import { LogoMark, LogoCompleta } from "./Logo.jsx";
 import Orcamento from "./Orcamento.jsx";
 import fotos from "./fotos.js";
+import { linkPagina, paginaDoServico, paginas } from "./paginas.js";
 
-function Foto({ foto, className, ...props }) {
+export function Foto({ foto, className, ...props }) {
   return (
     <img
       className={className}
@@ -18,7 +19,7 @@ function Foto({ foto, className, ...props }) {
   );
 }
 
-function WhatsButton({ children = "Pedir orçamento no WhatsApp", mensagem, variant = "primary", large }) {
+export function WhatsButton({ children = "Pedir orçamento no WhatsApp", mensagem, variant = "primary", large }) {
   return (
     <a
       className={`btn btn-${variant}${large ? " btn-lg" : ""}`}
@@ -32,7 +33,8 @@ function WhatsButton({ children = "Pedir orçamento no WhatsApp", mensagem, vari
   );
 }
 
-function Header() {
+// inicio: vazio na página inicial; "/" nas páginas de serviço, para o menu voltar a ela.
+export function Header({ inicio = "" }) {
   const [open, setOpen] = useState(false);
   const links = [
     ["#servicos", "Serviços"],
@@ -44,7 +46,7 @@ function Header() {
   return (
     <header className="header">
       <div className="container header-row">
-        <a href="#topo" className="logo">
+        <a href={inicio || "#topo"} className="logo">
           <LogoMark />
           <span className="logo-nome">
             {config.nome}
@@ -53,7 +55,7 @@ function Header() {
         </a>
         <nav className={`nav${open ? " open" : ""}`}>
           {links.map(([href, label]) => (
-            <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>
+            <a key={href} href={inicio + href} onClick={() => setOpen(false)}>{label}</a>
           ))}
           <WhatsButton variant="primary">Orçamento</WhatsButton>
         </nav>
@@ -106,22 +108,26 @@ function Servicos() {
         <h2>Nossos serviços</h2>
         <p className="sub">Do pequeno carreto à mudança completa, temos a solução para o seu transporte.</p>
         <div className="grid grid-3">
-          {servicos.map((s) => (
-            <article className="card" key={s.titulo}>
-              {fotos[s.icone] && <Foto foto={fotos[s.icone]} className="card-foto" loading="lazy" />}
-              <div className="icon-box"><Icon name={s.icone} /></div>
-              <h3>{s.titulo}</h3>
-              <p>{s.texto}</p>
-              <a
-                className="link"
-                href={whatsappLink(`Olá! Quero orçamento de: ${s.titulo}.`)}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Pedir orçamento →
-              </a>
-            </article>
-          ))}
+          {servicos.map((s) => {
+            const pagina = paginaDoServico(s.titulo);
+            return (
+              <article className="card" key={s.titulo}>
+                {fotos[s.icone] && <Foto foto={fotos[s.icone]} className="card-foto" loading="lazy" />}
+                <div className="icon-box"><Icon name={s.icone} /></div>
+                <h3>{pagina ? <a href={linkPagina(pagina)}>{s.titulo}</a> : s.titulo}</h3>
+                <p>{s.texto}</p>
+                {pagina && <a className="link link-mais" href={linkPagina(pagina)} aria-label={`Saiba mais sobre ${s.titulo}`}>Saiba mais</a>}
+                <a
+                  className="link"
+                  href={whatsappLink(`Olá! Quero orçamento de: ${s.titulo}.`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Pedir orçamento →
+                </a>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>
@@ -208,14 +214,14 @@ function Dicas() {
   );
 }
 
-function Faq() {
+export function Faq({ itens = faq, soft }) {
   const [aberto, setAberto] = useState(0);
   return (
-    <section className="section" id="faq">
+    <section className={`section${soft ? " soft" : ""}`} id="faq">
       <div className="container narrow">
         <h2>Perguntas frequentes</h2>
         <div className="faq">
-          {faq.map((f, i) => (
+          {itens.map((f, i) => (
             <div className={`faq-item${aberto === i ? " open" : ""}`} key={f.p}>
               <button
                 className="faq-q"
@@ -282,7 +288,7 @@ function CtaFinal() {
   );
 }
 
-function Footer() {
+export function Footer({ inicio = "" }) {
   return (
     <footer className="footer">
       <div className="container footer-grid">
@@ -298,17 +304,18 @@ function Footer() {
         </div>
         <div>
           <h4>Navegue</h4>
-          <p><a href="#servicos">Serviços</a></p>
-          <p><a href="#faq">Dúvidas</a></p>
-          <p><a href="#areas">Áreas atendidas</a></p>
+          <p><a href={`${inicio}#servicos`}>Serviços</a></p>
+          {paginas.map((p) => <p key={p.endereco}><a href={linkPagina(p)}>{p.titulo}</a></p>)}
+          <p><a href={`${inicio}#faq`}>Dúvidas</a></p>
+          <p><a href={`${inicio}#areas`}>Áreas atendidas</a></p>
         </div>
       </div>
-      <div className="container copy">© {new Date().getFullYear()} {config.nome}. Todos os direitos reservados.</div>
+      <div className="container copy" suppressHydrationWarning>© {new Date().getFullYear()} {config.nome}. Todos os direitos reservados.</div>
     </footer>
   );
 }
 
-function FloatingWhats() {
+export function FloatingWhats() {
   return (
     <a
       className="float-whats"
@@ -325,6 +332,8 @@ function FloatingWhats() {
 export default function App() {
   useEffect(() => {
     document.title = `${config.nome} | Carretos, Fretes e Mudanças`;
+    // Quem chega de outra página por um link como /#faq vai direto à seção.
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
   }, []);
   return (
     <>

@@ -42,8 +42,9 @@ export function montarMensagem(f) {
   return linhas.join("\n");
 }
 
-export default function Orcamento() {
-  const [f, setF] = useState(inicial);
+// servico: já vem escolhido nas páginas de serviço.
+export default function Orcamento({ servico = "" }) {
+  const [f, setF] = useState({ ...inicial, servico });
   const [enviado, setEnviado] = useState(false);
 
   const set = (campo) => (e) => {

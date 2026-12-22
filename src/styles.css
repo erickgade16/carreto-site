@@ -287,6 +287,29 @@ h2 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); letter-spacing: -0.01em; text-alig
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25); transition: transform 0.15s;
 }
 .float-whats:hover { transform: scale(1.06); }
+
+/* Páginas de serviço */
+.hero-servico { padding: 48px 0 72px; }
+.hero-servico h1, .hero-servico .lead { text-wrap: balance; }
+.caminho { margin-bottom: 20px; font-size: 0.93rem; color: #c7d3e6; }
+.caminho a { padding: 10px 0; text-decoration: underline; text-underline-offset: 3px; }
+.caminho a:hover { color: #fff; }
+.serv-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 64px; align-items: start; }
+.serv-texto { display: flex; flex-direction: column; gap: 36px; }
+.serv-texto h2, .serv-lista h2 { text-align: left; font-size: 1.45rem; line-height: 1.25; }
+.serv-texto p { margin-top: 12px; max-width: 65ch; color: var(--muted); font-size: 1.05rem; }
+.serv-lista { padding: 28px; border-radius: var(--radius); background: var(--soft); }
+.serv-lista h2 { font-size: 1.2rem; }
+.serv-lista ul { margin-top: 16px; display: flex; flex-direction: column; gap: 12px; }
+.serv-lista li { display: flex; gap: 10px; }
+.serv-lista svg { margin-top: 3px; color: var(--green-d); }
+.serv-outros { margin-top: 28px; }
+.serv-outros li { padding: 0; }
+.serv-outros a { padding: 12px 20px; }
+.serv-outros li:hover { border-color: var(--orange); }
+.card h3 a:hover { color: var(--orange); }
+.link-mais { margin-right: 20px; color: var(--ink); }
+
 /* Responsivo */
 @media (max-width: 1100px) {
   .menu-btn { display: block; }
@@ -302,7 +325,7 @@ h2 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); letter-spacing: -0.01em; text-alig
   .nav { gap: 16px; font-size: 0.9rem; }
 }
 @media (max-width: 900px) {
-  .orc-grid { grid-template-columns: 1fr; gap: 32px; }
+  .orc-grid, .serv-grid { grid-template-columns: 1fr; gap: 32px; }
   .grid-3, .grid-4 { grid-template-columns: 1fr 1fr; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
 }
@@ -310,6 +333,7 @@ h2 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); letter-spacing: -0.01em; text-alig
   .logo-mark { height: 34px; }
   .hero { padding: 56px 0 64px; }
   .section { padding: 64px 0; }
+  .hero-servico { padding: 32px 0 52px; }
   .grid-3, .grid-4, .grid-2 { grid-template-columns: 1fr; }
   .orc-form { padding: 22px 18px; }
   .orc-form .row { grid-template-columns: 1fr; }
